@@ -16,7 +16,7 @@ for y in range(height):
         if grid[y][x] == '#':
             trees.append([y, x])
 
-counted_trees = set([])
+found_squares = set([])
 
 # Compare each tree to each other tree, check for square
 # If square found, record it to avoid duplicates
@@ -43,7 +43,7 @@ for i in range(len(trees)):
         if c1 != None and c2 != None:
             # Tree found, record it (in a Set, so there are no duplicates)
             tree_indices = ','.join(sorted(map(str, [i, j, c1, c2])))
-            counted_trees.add(tree_indices)
+            found_squares.add(tree_indices)
 
-# print(counted_trees)
-print('result: ', len(counted_trees))
+# print(found_squares)
+print('result: ', len(found_squares))
